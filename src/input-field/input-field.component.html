@@ -1,0 +1,26 @@
+<div class="input-field">
+  <label *ngIf="label" [for]="id" class="label">
+    {{ label }}
+    <span *ngIf="required" aria-label="required" class="required">*</span>
+  </label>
+
+  <input
+    [id]="id"
+    [name]="name"
+    [type]="type"
+    [value]="value"
+    [placeholder]="placeholder"
+    [disabled]="disabled"
+    [required]="required"
+    [attr.aria-invalid]="error ? 'true' : 'false'"
+    [attr.aria-describedby]="error ? errorId : null"
+    class="input"
+    (input)="onInput($event)"
+    (blur)="onBlur($event)"
+    (focus)="onFocus($event)"
+  />
+
+  <div *ngIf="error" [id]="errorId" role="alert" class="error">
+    {{ error }}
+  </div>
+</div>

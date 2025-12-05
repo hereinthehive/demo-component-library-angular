@@ -1,0 +1,27 @@
+/**
+ * TestBlock Styles
+ *
+ * Matches Figma design specifications:
+ * - Default state: #3e66d5 (blue)
+ * - Inactive state: #c8c3c3 (grey)
+ * - Dimensions: 263x263px
+ */
+
+.test-block {
+  width: 263px;
+  height: 263px;
+  background-color: #3e66d5;
+  box-sizing: border-box;
+}
+
+.test-block.inactive {
+  background-color: #c8c3c3;
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .test-block {
+    animation: none;
+    transition: none;
+  }
+}

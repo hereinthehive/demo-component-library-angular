@@ -1,0 +1,24 @@
+<button
+  [type]="type"
+  [disabled]="isDisabled"
+  [attr.aria-label]="ariaLabel || null"
+  [attr.aria-busy]="loading ? 'true' : 'false'"
+  [attr.aria-disabled]="isDisabled ? 'true' : 'false'"
+  [ngStyle]="buttonStyles"
+  class="button"
+  (click)="onClick($event)"
+  (keydown)="onKeyDown($event)"
+  (mouseenter)="onMouseEnter($event)"
+  (mouseleave)="onMouseLeave($event)"
+>
+  <!-- Loading spinner -->
+  <span
+    *ngIf="loading"
+    role="status"
+    aria-label="Loading"
+    class="spinner"
+  ></span>
+
+  <!-- Button content -->
+  <ng-content></ng-content>
+</button>
