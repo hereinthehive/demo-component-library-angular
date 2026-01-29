@@ -1,0 +1,37 @@
+<div [ngStyle]="containerStyles">
+  <label *ngIf="label" [for]="id" [ngStyle]="labelStyles">
+    {{ label }}
+    <span *ngIf="required" aria-label="required" [ngStyle]="requiredStyles">*</span>
+  </label>
+
+  <div [ngStyle]="selectWrapperStyles">
+    <select
+      [id]="id"
+      [name]="name"
+      [value]="value"
+      [disabled]="disabled"
+      [required]="required"
+      [attr.aria-invalid]="error ? 'true' : 'false'"
+      [attr.aria-describedby]="error ? errorId : null"
+      [ngStyle]="selectStyles"
+      (change)="onSelectChange($event)"
+      (blur)="onBlur($event)"
+      (focus)="onFocus($event)"
+    >
+      <option value="" disabled [selected]="!value">{{ placeholder }}</option>
+      <option
+        *ngFor="let option of options"
+        [value]="option.value"
+        [disabled]="option.disabled"
+        [selected]="option.value === value"
+      >
+        {{ option.label }}
+      </option>
+    </select>
+    <div [ngStyle]="arrowStyles" aria-hidden="true"></div>
+  </div>
+
+  <div *ngIf="error" [id]="errorId" role="alert" [ngStyle]="errorStyles">
+    {{ error }}
+  </div>
+</div>
