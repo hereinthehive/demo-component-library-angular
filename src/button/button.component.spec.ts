@@ -1,5 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ButtonComponent } from './button.component';
+import { colors, fontSizes, borderRadius } from '../shared/styles';
 
 describe('ButtonComponent', () => {
   let component: ButtonComponent;
@@ -136,56 +137,66 @@ describe('ButtonComponent', () => {
       component.size = 'small';
       const styles = component.sizeStyles;
 
-      expect(styles['fontSize']).toContain('small');
+      expect(styles['fontSize']).toBe(fontSizes.sm);
+      expect(styles['minHeight']).toBe('32px');
     });
 
     it('should return size styles for medium', () => {
       component.size = 'medium';
       const styles = component.sizeStyles;
 
-      expect(styles['fontSize']).toContain('medium');
+      expect(styles['fontSize']).toBe(fontSizes.base);
+      expect(styles['minHeight']).toBe('40px');
     });
 
     it('should return size styles for large', () => {
       component.size = 'large';
       const styles = component.sizeStyles;
 
-      expect(styles['fontSize']).toContain('large');
+      expect(styles['fontSize']).toBe(fontSizes.lg);
+      expect(styles['minHeight']).toBe('48px');
     });
 
     it('should return variant styles for primary', () => {
       component.variant = 'primary';
       const styles = component.variantStyles;
 
-      expect(styles['backgroundColor']).toContain('primary');
+      expect(styles['backgroundColor']).toBe(colors.primary);
     });
 
     it('should return variant styles for secondary', () => {
       component.variant = 'secondary';
       const styles = component.variantStyles;
 
-      expect(styles['backgroundColor']).toContain('secondary');
+      expect(styles['backgroundColor']).toBe(colors.bgWhite);
     });
 
     it('should return variant styles for danger', () => {
       component.variant = 'danger';
       const styles = component.variantStyles;
 
-      expect(styles['backgroundColor']).toContain('danger');
+      expect(styles['backgroundColor']).toBe(colors.danger);
     });
 
     it('should return variant styles for ghost', () => {
       component.variant = 'ghost';
       const styles = component.variantStyles;
 
-      expect(styles['backgroundColor']).toContain('ghost');
+      expect(styles['backgroundColor']).toBe('transparent');
     });
 
     it('should use disabled styles when disabled', () => {
       component.disabled = true;
       const styles = component.variantStyles;
 
-      expect(styles['backgroundColor']).toContain('disabled');
+      expect(styles['backgroundColor']).toBe(colors.bgDisabled);
+      expect(styles['color']).toBe(colors.textDisabled);
+    });
+
+    it('should include border radius in combined styles', () => {
+      const styles = component.buttonStyles;
+
+      expect(styles['borderRadius']).toBe(borderRadius.default);
     });
   });
 

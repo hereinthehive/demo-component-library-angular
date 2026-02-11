@@ -5,6 +5,14 @@ import {
   EventEmitter,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import {
+  colors,
+  spacing,
+  fontSizes,
+  fontWeights,
+  borderRadius,
+  transitions,
+} from '../shared/styles';
 
 /**
  * Button variant types
@@ -96,75 +104,59 @@ export class ButtonComponent {
   }
 
   /**
-   * Get size-specific styles using CSS custom properties
+   * Get size-specific styles using shared design tokens
    */
   get sizeStyles(): Record<string, string> {
     const sizeMap: Record<ButtonSize, Record<string, string>> = {
       small: {
-        padding: 'var(--button-size-small-padding-y) var(--button-size-small-padding-x)',
-        fontSize: 'var(--button-size-small-font-size)',
-        minHeight: 'var(--button-size-small-min-height)',
+        padding: `${spacing.sm} ${spacing.md}`,
+        fontSize: fontSizes.sm,
+        minHeight: '32px',
       },
       medium: {
-        padding: 'var(--button-size-medium-padding-y) var(--button-size-medium-padding-x)',
-        fontSize: 'var(--button-size-medium-font-size)',
-        minHeight: 'var(--button-size-medium-min-height)',
+        padding: `${spacing.md} ${spacing.lg}`,
+        fontSize: fontSizes.base,
+        minHeight: '40px',
       },
       large: {
-        padding: 'var(--button-size-large-padding-y) var(--button-size-large-padding-x)',
-        fontSize: 'var(--button-size-large-font-size)',
-        minHeight: 'var(--button-size-large-min-height)',
+        padding: `${spacing.lg} ${spacing.xl}`,
+        fontSize: fontSizes.lg,
+        minHeight: '48px',
       },
     };
     return sizeMap[this.size];
   }
 
   /**
-   * Get variant-specific styles using CSS custom properties
+   * Get variant-specific styles using shared design tokens
    */
   get variantStyles(): Record<string, string> {
     const disabled = this.isDisabled;
 
     const variantMap: Record<ButtonVariant, Record<string, string>> = {
       primary: {
-        backgroundColor: disabled
-          ? 'var(--button-primary-background-disabled)'
-          : 'var(--button-primary-background-default)',
-        color: disabled
-          ? 'var(--button-primary-foreground-disabled)'
-          : 'var(--button-primary-foreground-default)',
-        borderWidth: 'var(--button-border-width-default)',
+        backgroundColor: disabled ? colors.bgDisabled : colors.primary,
+        color: disabled ? colors.textDisabled : '#ffffff',
+        borderWidth: '0',
       },
       secondary: {
-        backgroundColor: disabled
-          ? 'var(--button-secondary-background-disabled)'
-          : 'var(--button-secondary-background-default)',
-        color: disabled
-          ? 'var(--button-secondary-foreground-disabled)'
-          : 'var(--button-secondary-foreground-default)',
-        borderWidth: 'var(--button-border-width-default)',
+        backgroundColor: disabled ? colors.bgDisabled : colors.bgWhite,
+        color: disabled ? colors.textDisabled : colors.textPrimary,
+        borderWidth: '1px',
+        borderStyle: 'solid',
+        borderColor: disabled ? colors.bgDisabled : colors.border,
       },
       danger: {
-        backgroundColor: disabled
-          ? 'var(--button-danger-background-disabled)'
-          : 'var(--button-danger-background-default)',
-        color: disabled
-          ? 'var(--button-danger-foreground-disabled)'
-          : 'var(--button-danger-foreground-default)',
-        borderWidth: 'var(--button-border-width-default)',
+        backgroundColor: disabled ? colors.bgDisabled : colors.danger,
+        color: disabled ? colors.textDisabled : '#ffffff',
+        borderWidth: '0',
       },
       ghost: {
-        backgroundColor: disabled
-          ? 'var(--button-ghost-background-disabled)'
-          : 'var(--button-ghost-background-default)',
-        color: disabled
-          ? 'var(--button-ghost-foreground-disabled)'
-          : 'var(--button-ghost-foreground-default)',
-        borderWidth: 'var(--button-border-width-ghost)',
+        backgroundColor: disabled ? colors.bgDisabled : 'transparent',
+        color: disabled ? colors.textDisabled : colors.primary,
+        borderWidth: '1px',
         borderStyle: 'solid',
-        borderColor: disabled
-          ? 'var(--button-ghost-border-disabled)'
-          : 'var(--button-ghost-border-default)',
+        borderColor: disabled ? colors.bgDisabled : 'transparent',
       },
     };
     return variantMap[this.variant];
@@ -178,7 +170,7 @@ export class ButtonComponent {
       ...this.sizeStyles,
       ...this.variantStyles,
       cursor: this.isDisabled ? 'not-allowed' : 'pointer',
-      borderRadius: 'var(--button-border-radius-default)',
+      borderRadius: borderRadius.default,
     };
   }
 
